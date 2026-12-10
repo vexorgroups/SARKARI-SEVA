@@ -1,3 +1,4 @@
+"use client";
 import Link from "next/link";
 
 export default function SiteHeader() {
@@ -24,6 +25,15 @@ export default function SiteHeader() {
           <Link href="/" className="rounded-lg px-3 py-2 hover:bg-slate-100">Home</Link>
           <Link href="/services" className="rounded-lg px-3 py-2 hover:bg-slate-100">All Services</Link>
           <Link href="/helplines" className="hidden rounded-lg px-3 py-2 hover:bg-slate-100 sm:block">Helplines</Link>
+           <select
+            onChange={handleLanguageChange}
+            aria-label="Select Language"
+            className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-sm font-medium text-blue-900 hover:bg-slate-100 focus:outline-none"
+          >
+            <option value="en">English</option>
+            <option value="hi">हिंदी (Hindi)</option>
+            <option value="te">తెలుగు (Telugu)</option>
+          </select>
         </nav>
       </div>
     </header>
