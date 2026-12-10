@@ -22,6 +22,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
+        <LanguageProvider>
+  <SiteHeader />
+  {children}
+</LanguageProvider>
       </body>
     </html>
   );
