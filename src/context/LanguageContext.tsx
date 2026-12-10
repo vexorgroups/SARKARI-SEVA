@@ -1,7 +1,17 @@
 "use client";
 
 import React, { createContext, useContext, useState } from "react";
-import { LangCode } from "@/lib/translations";
+
+export type LangCode = "en" | "hi" | "te" | "kn" | "ta" | "ml";
+
+export const LANGUAGES: { code: LangCode; label: string }[] = [
+  { code: "en", label: "English" },
+  { code: "hi", label: "हिंदी" },
+  { code: "te", label: "తెలుగు" },
+  { code: "kn", label: "ಕನ್ನಡ" },
+  { code: "ta", label: "தமிழ்" },
+  { code: "ml", label: "മലയാളം" },
+];
 
 type LanguageContextType = {
   lang: LangCode;
