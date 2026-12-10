@@ -1,7 +1,6 @@
-
-import { LanaguageProvider } from "@context/LanguageContext";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { LanguageProvider } from "@/context/LanguageContext";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import "./globals.css";
@@ -19,13 +18,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
-        <SiteHeader />
-        <main>{children}</main>
-        <SiteFooter />
         <LanguageProvider>
-  <SiteHeader />
-  {children}
-</LanguageProvider>
+          <SiteHeader />
+          <main>{children}</main>
+          <SiteFooter />
+        </LanguageProvider>
       </body>
     </html>
   );
