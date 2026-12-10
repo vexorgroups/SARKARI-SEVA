@@ -1,3 +1,5 @@
+
+import { LanaguageProvider } from "@context/LanguageContext";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import SiteHeader from "@/components/SiteHeader";
