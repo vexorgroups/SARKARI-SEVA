@@ -10,7 +10,13 @@ export default function SiteHeader() {
       </div>
       <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
         <Link href="/" className="flex items-center gap-2">
-<img src="/logo.png.png" alt="Sarkari Seva Guide" className="h-9 w-9 rounded-lg object-contain" />            <span className="block text-lg font-bold text-blue-900">Sarkari Seva Guide</span>
+          <img
+            src="/logo.png.png"
+            alt="Sarkari Seva Guide"
+            className="h-9 w-9 rounded-lg object-contain"
+          />
+          <span className="leading-tight">
+            <span className="block text-lg font-bold text-blue-900">Sarkari Seva Guide</span>
             <span className="block text-[11px] text-slate-500">Step-by-step help for government services</span>
           </span>
         </Link>
