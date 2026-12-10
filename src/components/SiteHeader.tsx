@@ -1,7 +1,11 @@
 "use client";
+
 import Link from "next/link";
+import { LANGUAGES, LangCode, useLanguage } from "@/context/LanguageContext";
 
 export default function SiteHeader() {
+  const { lang, setLang } = useLanguage();
+
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       <div className="flex h-1.5">
@@ -25,14 +29,18 @@ export default function SiteHeader() {
           <Link href="/" className="rounded-lg px-3 py-2 hover:bg-slate-100">Home</Link>
           <Link href="/services" className="rounded-lg px-3 py-2 hover:bg-slate-100">All Services</Link>
           <Link href="/helplines" className="hidden rounded-lg px-3 py-2 hover:bg-slate-100 sm:block">Helplines</Link>
-           <select
-            onChange={handleLanguageChange}
+
+          <select
+            value={lang}
+            onChange={(e) => setLang(e.target.value as LangCode)}
             aria-label="Select Language"
             className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-sm font-medium text-blue-900 hover:bg-slate-100 focus:outline-none"
           >
-            <option value="en">English</option>
-            <option value="hi">हिंदी (Hindi)</option>
-            <option value="te">తెలుగు (Telugu)</option>
+            {LANGUAGES.map((item) => (
+              <option key={item.code} value={item.code}>
+                {item.label}
+              </option>
+            ))}
           </select>
         </nav>
       </div>
