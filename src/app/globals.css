@@ -1,4 +1,5 @@
-/* Hide default Google Translate top banner */
+
+@import "tailwindcss"; /* Hide default Google Translate top banner */
 .skiptranslate,
 .goog-te-banner-frame {
   display: none !important;
