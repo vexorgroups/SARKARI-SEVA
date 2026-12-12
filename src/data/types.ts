@@ -25,6 +25,8 @@ export type Faq = {
   a: string;
 };
 
+export type ServiceMode = "Online" | "Offline" | "Online + Offline";
+
 export type Service = {
   slug: string;
   name: string;
@@ -33,7 +35,7 @@ export type Service = {
   department: string;
   summary: string;
   popular?: boolean;
-  mode: "Online" | "Offline" | "Online + Offline";
+  mode: ServiceMode;
   fee: string;
   time: string;
   officialUrl: string;
