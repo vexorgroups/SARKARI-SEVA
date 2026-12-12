@@ -30,7 +30,8 @@ export default async function ServicePage({ params }: Props) {
     /* DB issues must not break the guide */
   }
 
-  const category = categoryById[service.category];
+  const category = categoryById(service.category);
+  if (!category) notFound();
   const related = services
     .filter((s) => s.category === service.category && s.slug !== service.slug)
     .slice(0, 3)
