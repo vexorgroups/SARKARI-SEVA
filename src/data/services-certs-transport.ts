@@ -199,4 +199,43 @@ export const certsAndTransportServices: Service[] = [
       "Permanent or ordinarily resident citizen of the respective state applying for income, caste/category, or domicile proof",
       "Must meet state-specific documentary and category requirements",
     ],
-    documents:
+    documents: [
+      "Identity proof and address proof (Aadhaar, Voter ID, Ration Card, etc.)",
+      "Passport-size photograph",
+      "Income proof (salary slip, ITR/form, bank/employer certificate, or self-declaration as accepted by state)",
+      "Caste/community proof (family certificate, school/revenue records, or prescribed affidavit as required by state rules)",
+    ],
+    steps: [
+      {
+        title: "Open your state e-District or citizen portal",
+        detail:
+          "Visit your state's e-District / citizen portal (or browse via services.india.gov.in) and sign in with your citizen ID or mobile OTP.",
+      },
+      {
+        title: "Select the certificate service",
+        detail:
+          "Choose Income Certificate, Caste Certificate, or Domicile/Residence Certificate and fill out the applicant details.",
+      },
+      {
+        title: "Upload documents and submit",
+        detail:
+          "Upload clear scanned copies of identity, address, and supporting records, submit the form, and save your Application/Acknowledgement ID.",
+      },
+      {
+        title: "Track approval and download certificate",
+        detail:
+          "Track verification status on the portal using your application ID and download the digitally signed certificate once issued.",
+      },
+    ],
+    tips: [
+      "Check validity rules in your state—income certificates often have a validity window (such as 1 year in many states) for scholarships and admissions.",
+      "Keep your acknowledgement number handy to follow up if verification takes longer than the stated timeline.",
+    ],
+    faqs: [
+      {
+        q: "Is there one single website for all states' certificates?",
+        a: "Each state runs its own e-District or citizen service portal, though services.india.gov.in and DigiLocker help you locate official services and store digital copies.",
+      },
+    ],
+  },
+];
