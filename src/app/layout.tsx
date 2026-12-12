@@ -27,3 +27,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     </html>
   );
 }
+```[cite: 9]
+
+If any other file (such as `SiteHeader`, `SiteFooter`, or `LanguageContext`) still throws a type error during `npm run build` or `npx tsc --noEmit`, paste that error message and I'll fix it too.
