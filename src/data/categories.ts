@@ -1,17 +1,60 @@
 import type { Category } from "./types";
 
 export const categories: Category[] = [
-  { id: "identity", name: "Identity & ID Cards", icon: "🪪", description: "Aadhaar, PAN, Passport, Voter ID and more" },
-  { id: "certificates", name: "Certificates", icon: "📜", description: "Birth, death, caste, income and marriage certificates" },
-  { id: "tax-finance", name: "Tax, Banking & Finance", icon: "💰", description: "Income tax, GST, EPF and bank accounts" },
-  { id: "transport", name: "Transport", icon: "🚗", description: "Driving licence and vehicle services" },
-  { id: "welfare", name: "Welfare Schemes", icon: "🤝", description: "Health, farmers, food and housing schemes" },
-  { id: "business", name: "Business & MSME", icon: "🏭", description: "Registrations for small businesses and startups" },
-  { id: "education", name: "Education & Digital", icon: "🎓", description: "Scholarships and digital document services" },
-  { id: "legal", name: "Legal & Rights", icon: "⚖️", description: "RTI, consumer complaints and citizen rights" },
+  {
+    id: "identity",
+    name: "Identity & Cards",
+    icon: "🆔",
+    description:
+      "Aadhaar, PAN, Passport, Voter ID, Ration Card, and DigiLocker guides.",
+  },
+  {
+    id: "certificates",
+    name: "Certificates",
+    icon: "📜",
+    description:
+      "Birth, death, income, caste, and domicile certificate steps and portals.",
+  },
+  {
+    id: "tax-finance",
+    name: "Tax, EPF & Finance",
+    icon: "🧾",
+    description:
+      "Income Tax Return (AY 2026-27), EPF/PF claims, and financial portals.",
+  },
+  {
+    id: "transport",
+    name: "Transport & Driving",
+    icon: "🚗",
+    description:
+      "Learner/Driving Licence, Vehicle RC transfer, and Parivahan services.",
+  },
+  {
+    id: "welfare",
+    name: "Welfare & Schemes",
+    icon: "🏥",
+    description:
+      "Ayushman Bharat PM-JAY, PM-KISAN, UMANG, and citizen benefit guides.",
+  },
+  {
+    id: "business",
+    name: "Business & Licensing",
+    icon: "🏢",
+    description:
+      "Registrations, compliance, and business service workflows.",
+  },
+  {
+    id: "education",
+    name: "Education & Scholarships",
+    icon: "🎓",
+    description:
+      "Student records, certificates, and scholarship portal guidance.",
+  },
+  {
+    id: "legal",
+    name: "Legal & Grievances",
+    icon: "⚖️",
+    description:
+      "Public grievances, official portals, and citizen help resources.",
+  },
 ];
-
-export const categoryById = Object.fromEntries(categories.map((c) => [c.id, c])) as Record<
-  Category["id"],
-  Category
->;
