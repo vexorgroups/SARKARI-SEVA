@@ -336,4 +336,28 @@ export const identityServices: Service[] = [
       {
         title: "Submit and note the application number",
         detail:
-          "Save/print the acknowledgement slip and track status on your
+          "Save/print the acknowledgement slip and track status on your state portal.",
+      },
+      {
+        title: "Verification and issue",
+        detail:
+          "Complete field/document verification if requested. Once approved, download or collect your ration card.",
+      },
+      {
+        title: "Use across states via ONORC",
+        detail:
+          "Under One Nation One Ration Card (ONORC), use the Mera Ration app and Aadhaar-authenticated ePoS to access entitlements.",
+      },
+    ],
+    tips: [
+      "Complete e-KYC for every family member so benefits continue smoothly.",
+      "Update household members promptly when a family member moves or passes away.",
+    ],
+    faqs: [
+      {
+        q: "Can I use my ration card in another state?",
+        a: "Yes, under One Nation One Ration Card (ONORC) where enabled, using Aadhaar-seeded verification at fair price shops.",
+      },
+    ],
+  },
+];
