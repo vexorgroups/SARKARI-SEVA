@@ -1,16 +1,29 @@
 @import "tailwindcss";
 
-/* Hide Google Translate top banner and gadget elements cleanly */
+/* Hide Google Translate top banner bar & prevent body top offset */
 .goog-te-banner-frame,
 .goog-te-banner-frame.skiptranslate,
 iframe.goog-te-banner-frame,
+iframe.skiptranslate,
+.skiptranslate iframe,
 .goog-te-gadget,
-#google_translate_element {
+#google_translate_element,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-l9Trjg {
   display: none !important;
   visibility: hidden !important;
+  opacity: 0 !important;
   height: 0 !important;
+  max-height: 0 !important;
+  pointer-events: none !important;
 }
 
-body {
+body,
+html {
   top: 0 !important;
+  margin-top: 0 !important;
+  position: static !important;
 }
