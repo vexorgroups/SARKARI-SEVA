@@ -10,7 +10,7 @@ export const certsAndTransportServices: Service[] = [
     summary:
       "Apply for a Learner Licence (LL), permanent Driving Licence (DL), or DL renewal/address change via Parivahan.",
     popular: true,
-    mode: "Online + Offline (RTO test)",
+    mode: "Online + Offline",
     fee: "Statutory RTO fees vary by licence class and service (LL, DL test, renewal, or smart card/print); check fee payment screen on Parivahan",
     time: "LL slot/test quickly after application; DL issuance typically takes 1–4 weeks after passing the driving test",
     officialUrl: "https://sarathi.parivahan.gov.in",
@@ -77,7 +77,7 @@ export const certsAndTransportServices: Service[] = [
     summary:
       "Transfer vehicle Registration Certificate (RC) ownership, remove loan hypothecation, or check/update vehicle details.",
     popular: false,
-    mode: "Online + Offline (RTO verification where required)",
+    mode: "Online + Offline",
     fee: "Statutory transfer/hypothecation/smart card fees vary by vehicle category and state rules",
     time: "Typically 15–30 days after document verification and approval by the registering authority",
     officialUrl: "https://vahan.parivahan.gov.in",
@@ -134,7 +134,7 @@ export const certsAndTransportServices: Service[] = [
     summary:
       "Register a birth or death, get a certified extract, or download certificates through your state or Civil Registration System portal.",
     popular: true,
-    mode: "Online + Municipal / Hospital / Registrar Office",
+    mode: "Online + Offline",
     fee: "Free within the statutory registration window (typically 21 days); nominal delayed/copy fees may apply as per state rules",
     time: "Often a few days to 2–3 weeks depending on municipal/hospital reporting and verification",
     officialUrl: "https://dc.crsorgi.gov.in",
@@ -190,7 +190,7 @@ export const certsAndTransportServices: Service[] = [
     summary:
       "Apply online for Income, Caste, or Residence/Domicile certificates via your state e-District or citizen service portal.",
     popular: false,
-    mode: "Online + CSC / Tehsil / MeeSeva / e-District verification",
+    mode: "Online + Offline",
     fee: "Free or nominal portal/service fee depending on state and CSC/citizen channel",
     time: "Typically 7–21 working days depending on state SLA and field/revenue verification",
     officialUrl: "https://services.india.gov.in",
