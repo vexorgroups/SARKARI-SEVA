@@ -27,6 +27,7 @@ export function toSummary(s: Service): ServiceSummary {
     fee: s.fee,
     time: s.time,
     popular: s.popular,
+    lastUpdated: s.lastUpdated,
   };
 }
 
