@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import { LANGUAGES, LangCode, useLanguage } from "@/context/LanguageContext";
 
@@ -32,27 +32,35 @@ export default function SiteHeader() {
       const script = document.createElement("script");
       script.id = "google-translate-script";
       script.src =
-        "https://google.com";
+        "https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit";
       script.async = true;
       document.body.appendChild(script);
     }
   }, []);
 
-  const handleLanguageChange = (newLang: LangCode) => {
+  const handleLanguageSelect = (
+    e: React.MouseEvent<HTMLButtonElement>,
+    newLang: LangCode
+  ) => {
+    e.preventDefault();
+    e.stopPropagation();
+
     setLang(newLang);
 
-    // Trigger Google Translate hidden dropdown
+    try {
+      window.localStorage.setItem("sarkari_seva_lang", newLang);
+    } catch {
+      // Ignore storage access restrictions
+    }
+
+    document.cookie = `googtrans=/en/${newLang}; path=/`;
+
     const googleCombo = document.querySelector(
       ".goog-te-combo"
     ) as HTMLSelectElement | null;
-
     if (googleCombo) {
       googleCombo.value = newLang;
       googleCombo.dispatchEvent(new Event("change"));
-    } else {
-      // Fallback via cookie + reload if widget is still loading
-      document.cookie = `googtrans=/en/${newLang}; path=/`;
-      window.location.reload();
     }
   };
 
@@ -60,13 +68,12 @@ export default function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
       {/* Hidden Google Translate container */}
       <div id="google_translate_element" className="hidden" />
-
       <div className="flex h-1.5">
         <div className="flex-1 bg-orange-500" />
         <div className="flex-1 bg-white" />
         <div className="flex-1 bg-green-600" />
       </div>
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <Link href="/" className="flex items-center gap-2">
           <img
             src="/logo.png.png"
@@ -82,6 +89,7 @@ export default function SiteHeader() {
             </span>
           </span>
         </Link>
+
         <nav className="flex items-center gap-1 text-sm font-medium text-slate-700 sm:gap-3">
           <Link href="/" className="rounded-lg px-3 py-2 hover:bg-slate-100">
             Home
@@ -98,20 +106,32 @@ export default function SiteHeader() {
           >
             Helplines
           </Link>
-
-          <select
-            value={lang}
-            onChange={(e) => handleLanguageChange(e.target.value as LangCode)}
-            aria-label="Select Language"
-            className="rounded-lg border border-slate-300 bg-slate-50 px-2.5 py-1.5 text-sm font-medium text-blue-900 hover:bg-slate-100 focus:outline-none"
-          >
-            {LANGUAGES.map((item) => (
-              <option key={item.code} value={item.code}>
-                {item.label}
-              </option>
-            ))}
-          </select>
         </nav>
+
+        <div
+          role="group"
+          aria-label="Select Language"
+          className="flex flex-wrap items-center gap-1.5"
+        >
+          {LANGUAGES.map((item) => {
+            const isSelected = lang === item.code;
+            return (
+              <button
+                key={item.code}
+                type="button"
+                onClick={(e) => handleLanguageSelect(e, item.code)}
+                aria-pressed={isSelected}
+                className={
+                  isSelected
+                    ? "rounded-full bg-orange-500 px-3 py-1 text-xs font-semibold text-white shadow-sm"
+                    : "rounded-full border border-slate-300 bg-slate-50 px-3 py-1 text-xs font-medium text-blue-900 hover:bg-slate-100"
+                }
+              >
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
     </header>
   );
