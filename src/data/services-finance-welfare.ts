@@ -4,7 +4,7 @@ export const financeAndWelfareServices: Service[] = [
   {
     slug: "income-tax-itr",
     name: "Income Tax Return (ITR) – File Online (AY 2026-27)",
-    category: "finance",
+    category: "tax-finance",
     icon: "🧾",
     department: "Income Tax Department, Government of India",
     summary:
@@ -76,7 +76,7 @@ export const financeAndWelfareServices: Service[] = [
   {
     slug: "epf-pf-withdrawal",
     name: "EPF / PF – Claim, Transfer & Passbook Check",
-    category: "finance",
+    category: "tax-finance",
     icon: "🏦",
     department: "EPFO (Employees' Provident Fund Organisation)",
     summary:
