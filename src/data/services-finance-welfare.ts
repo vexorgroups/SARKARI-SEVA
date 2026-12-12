@@ -1,262 +1,248 @@
 import type { Service } from "./types";
 
-export const financeWelfareServices: Service[] = [
+export const financeAndWelfareServices: Service[] = [
   {
-    slug: "income-tax-return",
-    name: "File Income Tax Return (ITR) Online",
-    category: "tax-finance",
+    slug: "income-tax-itr",
+    name: "Income Tax Return (ITR) – File Online (AY 2026-27)",
+    category: "finance",
     icon: "🧾",
-    department: "Income Tax Department",
-    summary: "Register, choose the right ITR form and e-file your income tax return.",
+    department: "Income Tax Department, Government of India",
+    summary:
+      "E-file your Income Tax Return for AY 2026-27 (FY 2025-26), verify TDS/AIS, and e-verify your return.",
     popular: true,
     mode: "Online",
-    fee: "Free to file (tax payable, if any, is separate)",
-    time: "E-filing takes 20–60 minutes; refunds typically in a few weeks after e-verification",
+    fee: "Free to file on the e-filing portal (late fee under Sec 234F if filed after due date: up to ₹5,000, or ₹1,000 if total income is up to ₹5 lakh)",
+    time: "15–30 minutes to file; refund/processing typically takes a few weeks after e-verification",
     officialUrl: "https://www.incometax.gov.in",
     helpline: "1800 103 0025 / 1800 419 0025",
     eligibility: [
-      "Anyone whose income exceeds the basic exemption limit must file",
-      "Filing is also useful for claiming refunds, loans and visas even if income is below the limit",
+      "Individuals/entities whose total income exceeds the basic exemption limit, or who meet mandatory return-filing criteria",
+      "Also useful to file if you want to claim a tax refund or carry forward eligible losses",
     ],
     documents: [
-      "PAN (linked with Aadhaar)",
-      "Form 16 from your employer / Form 16A, 16B etc.",
-      "Annual Information Statement (AIS) and Form 26AS",
-      "Bank statements and interest certificates",
-      "Investment proofs for deductions (80C, 80D etc.)",
+      "PAN and Aadhaar (Aadhaar must be linked with PAN)",
+      "Form 16 from employer(s), salary slips, and pension/interest certificates",
+      "Annual Information Statement (AIS), Taxpayer Information Summary (TIS), and Form 26AS from the portal",
+      "Bank account details (IFSC & account number, pre-validated for refunds) and investment/deduction proofs if opting for Old Regime",
     ],
     steps: [
-      { title: "Log in to the e-filing portal", detail: "Go to incometax.gov.in → Login. Your PAN is your user ID. Register first if you are new." },
-      { title: "Start 'File Income Tax Return'", detail: "Select the Assessment Year and 'Online' mode. Choose your status (individual / HUF etc.)." },
-      { title: "Choose the right ITR form", detail: "ITR-1 for salary/one house property/other income (up to ₹50 lakh), ITR-2 for capital gains, ITR-3 for business/profession, ITR-4 for presumptive income." },
-      { title: "Check pre-filled data", detail: "Verify salary, interest, TDS and other details against Form 26AS and the AIS." },
-      { title: "Add deductions and compute tax", detail: "Enter eligible deductions. Compare the old and new tax regimes, then pay any balance tax via 'e-Pay Tax'." },
-      { title: "Submit and e-verify", detail: "Submit the return and e-verify within 30 days using Aadhaar OTP, net banking or a demat account. The return is invalid until verified." },
+      {
+        title: "Log in to the e-Filing portal",
+        detail:
+          "Visit incometax.gov.in and sign in using your PAN (User ID), password, and captcha.",
+      },
+      {
+        title: "Check AIS, TIS, and Form 26AS",
+        detail:
+          "Under 'Services' or 'e-File', review your pre-filled income, TDS/TCS, and high-value transactions so your return matches portal records.",
+      },
+      {
+        title: "Start ITR filing for AY 2026-27",
+        detail:
+          "Go to 'e-File' → 'Income Tax Returns' → 'File Income Tax Return', select Assessment Year '2026-27' (for FY 2025-26 income), choose 'Individual', and pick the applicable ITR form (such as ITR-1, ITR-2, ITR-3, or ITR-4).",
+      },
+      {
+        title: "Select tax regime and review pre-filled data",
+        detail:
+          "New Tax Regime is the default (slabs: up to ₹4,00,000 Nil; ₹4,00,001–₹8,00,000 at 5%; ₹8,00,001–₹12,00,000 at 10%; ₹12,00,001–₹16,00,000 at 15%; ₹16,00,001–₹20,00,000 at 20%; ₹20,00,001–₹24,00,000 at 25%; above ₹24,00,000 at 30%, with ₹75,000 standard deduction for salaried/pensioners and Section 87A rebate up to ₹12 lakh taxable income subject to rules). Compare with Old Regime if claiming deductions.",
+      },
+      {
+        title: "Compute tax, pay balance (if any), and submit",
+        detail:
+          "Verify tax computation, pay any self-assessment tax via e-Pay Tax if due, preview the return, and submit.",
+      },
+      {
+        title: "E-verify your return within 30 days",
+        detail:
+          "Complete e-verification within 30 days of filing using Aadhaar OTP, net banking, bank/demat EVC, or by sending a signed ITR-V to CPC, Bengaluru—an unverified ITR is not treated as validly filed.",
+      },
     ],
     tips: [
-      "The usual due date for individuals is 31 July. Late filing attracts a fee and interest.",
-      "Report all income, including savings interest and capital gains.",
-      "Keep the ITR-V / acknowledgement for your records.",
+      "Non-audit individual due date is generally 31 July (belated/revised filing windows apply with late fees/rules—check the portal for current dates).",
+      "Keep all bank accounts linked to PAN and pre-validated so tax refunds are credited smoothly.",
+      "File only on incometax.gov.in and never share login passwords or OTPs.",
     ],
     faqs: [
-      { q: "How do I check my refund status?", a: "Log in to the e-filing portal → e-File → Income Tax Returns → View Filed Returns, or use the NSDL refund status page." },
-      { q: "Can I revise a filed return?", a: "Yes, you can file a revised return before the deadline (generally 31 December of the assessment year)." },
+      {
+        q: "Which ITR form should a salaried individual use?",
+        a: "Salaried individuals with total income up to ₹50 lakh, one house property, and no capital gains or foreign assets typically use ITR-1; capital gains or more complex income generally requires ITR-2 or ITR-3.",
+      },
+      {
+        q: "What happens if I forget to e-verify?",
+        a: "Your return will not be processed unless e-verified within the permitted 30-day window (or a condonation request is approved where applicable).",
+      },
     ],
   },
   {
-    slug: "gst-registration",
-    name: "GST Registration for Businesses",
-    category: "tax-finance",
-    icon: "🏷️",
-    department: "GST Council / GSTN",
-    summary: "Register your business for GST and get a GSTIN.",
-    mode: "Online",
-    fee: "Free",
-    time: "About 3–7 working days",
-    officialUrl: "https://www.gst.gov.in",
-    helpline: "1800-103-4786",
-    eligibility: [
-      "Compulsory above the turnover threshold (generally ₹40 lakh for goods and ₹20 lakh for services; lower in some states)",
-      "Compulsory for inter-state sellers of goods, e-commerce sellers and certain other categories regardless of turnover",
-      "Voluntary registration is allowed below the threshold",
-    ],
-    documents: [
-      "PAN of the business / proprietor",
-      "Aadhaar of the proprietor/partners/directors",
-      "Business address proof (rent agreement, electricity bill, ownership document)",
-      "Bank account statement or cancelled cheque",
-      "Photographs and constitution documents (partnership deed / incorporation certificate)",
-    ],
-    steps: [
-      { title: "Open the GST portal", detail: "Go to gst.gov.in → Services → Registration → New Registration." },
-      { title: "Complete Part A", detail: "Enter PAN, mobile and email. You will receive OTPs and a Temporary Reference Number (TRN)." },
-      { title: "Complete Part B", detail: "Log in with the TRN and fill business details, promoters, principal place of business, goods/services and bank details." },
-      { title: "Upload documents", detail: "Upload all required documents in the specified formats and sizes." },
-      { title: "Verify and submit", detail: "Sign with Aadhaar e-sign, DSC or EVC. You will get an ARN (Application Reference Number)." },
-      { title: "Receive your GSTIN", detail: "After officer verification, the GST certificate (Form REG-06) is available to download." },
-    ],
-    tips: [
-      "Use the correct HSN/SAC codes for your products and services.",
-      "File monthly/quarterly GST returns on time to avoid late fees.",
-    ],
-    faqs: [{ q: "Is there any fee to register?", a: "No. Government registration for GST is free of charge." }],
-  },
-  {
-    slug: "epf-uan-withdrawal",
-    name: "EPF – Activate UAN, Check Balance & Withdraw",
-    category: "tax-finance",
+    slug: "epf-pf-withdrawal",
+    name: "EPF / PF – Claim, Transfer & Passbook Check",
+    category: "finance",
     icon: "🏦",
-    department: "Employees' Provident Fund Organisation (EPFO)",
-    summary: "Activate your UAN, view your passbook and claim your PF online.",
+    department: "EPFO (Employees' Provident Fund Organisation)",
+    summary:
+      "Check your PF passbook, update KYC, transfer PF across jobs, or apply for PF withdrawal/advance online.",
+    popular: true,
     mode: "Online",
     fee: "Free",
-    time: "Claims are generally settled in about 3–20 days",
-    officialUrl: "https://unifiedportal-mem.epfindia.gov.in/memberinterface/",
-    helpline: "14470",
+    time: "Typically a few working days to ~20 days depending on claim type and auto/office processing",
+    officialUrl: "https://unifiedportal-mem.epfindia.gov.in",
+    helpline: "1800 118 005 (EPFiGMS / EPFO toll-free)",
     eligibility: [
-      "Salaried employees with an active UAN linked to their employer",
-      "For final settlement: unemployed for 2 months or more. Partial withdrawals are allowed for specific purposes (medical, marriage, house, education)",
+      "Employees with an active UAN (Universal Account Number) covered under EPFO",
+      "Online claims generally require Aadhaar-seeded UAN with active mobile OTP and approved bank/KYC details",
     ],
     documents: [
-      "UAN (ask your employer or HR)",
-      "Aadhaar linked with UAN and a registered mobile number",
-      "Bank account (KYC verified on UAN) and PAN",
+      "UAN and EPFO member portal password",
+      "Aadhaar linked to UAN and active mobile number for OTP",
+      "Verified bank account details (with IFSC) and PAN where applicable",
     ],
     steps: [
-      { title: "Activate your UAN", detail: "On the EPFO Member portal click 'Activate UAN'. Enter UAN, Aadhaar, name, date of birth and mobile, and verify with OTP." },
-      { title: "Log in to the Member portal", detail: "Use your UAN, password and captcha. The UMANG app also provides these services." },
-      { title: "Check KYC", detail: "Under 'Manage' → 'KYC', confirm Aadhaar, PAN and bank account are approved." },
-      { title: "View your passbook", detail: "Download your EPF passbook from 'View' → 'Passbook' to see contributions and balances." },
-      { title: "Raise a claim", detail: "Go to 'Online Services' → 'Claim (Form-31, 19, 10C & 10D)'. Verify your bank details and choose the claim type." },
-      { title: "Submit with Aadhaar OTP", detail: "Submit the claim, authenticate with Aadhaar OTP and track the status online." },
+      {
+        title: "Log in to the EPFO Member Portal",
+        detail:
+          "Go to unifiedportal-mem.epfindia.gov.in and sign in with your 12-digit UAN, password, and captcha.",
+      },
+      {
+        title: "Check profile and KYC status",
+        detail:
+          "Verify that your Aadhaar, bank account, and date of exit (if leaving a job) are updated accurately.",
+      },
+      {
+        title: "Open Online Services",
+        detail:
+          "Click 'Online Services' → choose 'Claim (Form-31, 19, 10C & 10D)' for withdrawal/advance or 'One Member - One EPF Account (Transfer Request)' to merge old and new PF accounts.",
+      },
+      {
+        title: "Verify bank account and submit claim",
+        detail:
+          "Enter the last 4 digits of your linked bank account, accept terms, and request Aadhaar OTP on your registered mobile.",
+      },
+      {
+        title: "Track claim or passbook status",
+        detail:
+          "Check status under 'Online Services → Track Claim Status' and view balances on the EPFO Passbook portal.",
+      },
     ],
     tips: [
-      "Transfer your PF when you change jobs instead of withdrawing it, to keep your pension service continuous.",
-      "Ask your new employer to link your existing UAN. Do not create a new one.",
+      "Transfer your PF balance whenever you switch employers so your service history and interest stay continuous.",
+      "Keep your mobile number linked to Aadhaar active so OTP verification doesn't fail.",
     ],
-    faqs: [{ q: "Is tax charged on EPF withdrawal?", a: "Tax may apply if you withdraw before 5 years of continuous service. TDS rules depend on the amount and whether PAN is provided." }],
-  },
-  {
-    slug: "jan-dhan-account",
-    name: "Jan Dhan Account (PMJDY) – Zero Balance Bank Account",
-    category: "tax-finance",
-    icon: "🏧",
-    department: "Department of Financial Services / Any bank",
-    summary: "Open a basic zero-balance savings account with a RuPay debit card and insurance cover.",
-    mode: "Offline",
-    fee: "Free (zero balance)",
-    time: "Same day at the bank branch",
-    officialUrl: "https://pmjdy.gov.in",
-    helpline: "1800-11-0001 / 1800-180-1111",
-    eligibility: [
-      "Any Indian citizen aged 10 or above who does not have a bank account",
-      "Minors above 10 may open an account on their own, and below 10 through a guardian",
+    faqs: [
+      {
+        q: "Can I withdraw full PF while still employed?",
+        a: "Full final settlement (Form 19) is for retirement or after unemployment criteria are met; partial advances (Form 31) are permitted for specific needs under EPFO rules.",
+      },
     ],
-    documents: [
-      "Aadhaar (preferred) or other Officially Valid Document (Passport, Voter ID, Driving Licence, NREGA card)",
-      "A self-attested photograph if the document has no photo",
-      "Small account: a self-attested photo and signature before a bank official",
-    ],
-    steps: [
-      { title: "Visit any bank branch or Bank Mitra", detail: "Any public or private sector bank, Regional Rural Bank or Business Correspondent can open a PMJDY account." },
-      { title: "Fill in the account opening form", detail: "Ask for the Jan Dhan Yojana form. Mention your nominee details." },
-      { title: "Submit KYC documents", detail: "Provide Aadhaar or another OVD and photograph." },
-      { title: "Get your passbook and RuPay card", detail: "The RuPay debit card comes with accident insurance cover (₹1–2 lakh depending on when the account was opened)." },
-      { title: "Link benefits", detail: "Link your account with Aadhaar and mobile number to receive DBT (Direct Benefit Transfer) subsidies." },
-    ],
-    tips: [
-      "Use the RuPay card at least once every 90 days to keep the insurance cover active.",
-      "Overdraft facilities may be available after satisfactory account operation.",
-    ],
-    faqs: [{ q: "Do I need a minimum balance?", a: "No, PMJDY accounts are zero-balance accounts." }],
   },
   {
     slug: "ayushman-bharat-pmjay",
-    name: "Ayushman Bharat PM-JAY – Health Insurance Card",
+    name: "Ayushman Bharat (PM-JAY) – Check Eligibility & Card",
     category: "welfare",
     icon: "🏥",
-    department: "National Health Authority (NHA)",
-    summary: "Get your Ayushman card for free health cover of up to ₹5 lakh per family per year.",
+    department: "National Health Authority (NHA), Ministry of Health & Family Welfare",
+    summary:
+      "Check PM-JAY health cover eligibility, verify e-KYC, and download your Ayushman card for cashless hospital treatment.",
     popular: true,
     mode: "Online + Offline",
     fee: "Free",
-    time: "Often the same day after verification",
-    officialUrl: "https://pmjay.gov.in",
-    helpline: "14555 / 1800-111-565",
+    time: "Often instant e-KYC/card download if already listed; hospital/CSC verification if needed",
+    officialUrl: "https://beneficiary.nha.gov.in",
+    helpline: "14555 (National toll-free Ayushman helpline)",
     eligibility: [
-      "Families identified under the SECC database and other state-notified categories",
-      "Senior citizens aged 70 and above are eligible under the Ayushman Vay Vandana extension, regardless of income",
-      "Check your eligibility at mera.pmjay.gov.in or at an Ayushman Mitra desk",
+      "Eligible households identified under SECC/NFSA/state-aligned criteria and senior citizens aged 70 years and above under Ayushman Vay Vandana coverage as notified",
+      "Valid at empanelled public and private hospitals across participating states/UTs",
     ],
     documents: [
-      "Aadhaar card",
-      "Ration card or other family identity proof",
-      "Mobile number linked to Aadhaar",
+      "Aadhaar card and mobile number linked for OTP / e-KYC",
+      "Ration card or family ID / PM-JAY details (where required to search eligibility)",
     ],
     steps: [
-      { title: "Check eligibility", detail: "Visit mera.pmjay.gov.in, enter your mobile number and verify with OTP. Search by name, ration card number or mobile number." },
-      { title: "Download the Ayushman App", detail: "Install the 'Ayushman App' from Google Play or the App Store and log in as a beneficiary." },
-      { title: "Complete e-KYC", detail: "Use Aadhaar face authentication or OTP to verify each family member." },
-      { title: "Generate your Ayushman card", detail: "After approval, download the card (PDF) or print it. You can also get it at a Common Service Centre or empanelled hospital." },
-      { title: "Use it at an empanelled hospital", detail: "Show the card at the hospital's Ayushman Mitra desk. Treatment is cashless. Find hospitals on the PM-JAY website." },
+      {
+        title: "Open the Beneficiary Portal or Ayushman App",
+        detail:
+          "Visit beneficiary.nha.gov.in (or use the official Ayushman App) and enter your mobile number to verify via OTP.",
+      },
+      {
+        title: "Search for your name / family",
+        detail:
+          "Select your State, Scheme (PM-JAY), and search method (Aadhaar, Ration Card, Family ID, or Location) to check eligibility status.",
+      },
+      {
+        title: "Complete e-KYC",
+        detail:
+          "For unverified family members, complete e-KYC using Aadhaar OTP (or biometric/assisted verification at a CSC/empanelled hospital).",
+      },
+      {
+        title: "Approve and download the Ayushman Card",
+        detail:
+          "Once e-KYC is approved, download the Ayushman card PDF and carry it along with Aadhaar when visiting an empanelled hospital.",
+      },
     ],
     tips: [
-      "Carry your Aadhaar as well as the Ayushman card for admission.",
-      "Pre-existing conditions are covered from day one.",
+      "Confirm whether your specific hospital and treatment package are covered under PM-JAY at the Ayushman Mitra desk before admission.",
+      "Always verify card generation on official NHA portals or apps—never pay unauthorized agents.",
     ],
-    faqs: [{ q: "Does it need any premium?", a: "No. The scheme is fully funded by the government and is free for eligible beneficiaries." }],
+    faqs: [
+      {
+        q: "How much health cover does PM-JAY provide?",
+        a: "PM-JAY provides cashless hospitalization coverage of up to ₹5 lakh per eligible family per year for secondary and tertiary care packages (with separate provisions for senior citizens aged 70+).",
+      },
+    ],
   },
   {
     slug: "pm-kisan",
-    name: "PM-KISAN Samman Nidhi – Farmer Income Support",
+    name: "PM-KISAN – Registration, e-KYC & Status Check",
     category: "welfare",
     icon: "🌾",
-    department: "Ministry of Agriculture & Farmers Welfare",
-    summary: "Register for ₹6,000 a year in direct income support, paid in three instalments.",
-    popular: true,
+    department: "Ministry of Agriculture & Farmers' Welfare",
+    summary:
+      "Check PM-KISAN beneficiary status, complete mandatory e-KYC, and understand how to register or track instalments.",
+    popular: false,
     mode: "Online + Offline",
     fee: "Free",
-    time: "Approval after state verification, often a few weeks",
+    time: "Status check is instant; new registration verification depends on state/district authorities",
     officialUrl: "https://pmkisan.gov.in",
     helpline: "155261 / 011-24300606",
     eligibility: [
-      "Landholding farmer families, as per the scheme guidelines and state land records",
-      "Certain categories such as income tax payers and holders of constitutional posts are excluded",
+      "Landholding farmer families with cultivable land registered in their name as per state land records, subject to scheme exclusions (such as institutional landholders, certain higher-income/taxpayer categories, and specified government posts)",
+      "Mandatory e-KYC, Aadhaar-bank seeding (NPCI/DBT enabled), and land record seeding are required to receive instalments",
     ],
     documents: [
-      "Aadhaar card",
-      "Land ownership records (Khasra/Khatauni)",
-      "Bank account linked to Aadhaar",
-      "Mobile number",
+      "Aadhaar card and Aadhaar-linked mobile number",
+      "Land ownership / revenue records (Khatauni / RoR as applicable by state)",
+      "Bank account seeded with Aadhaar via NPCI",
     ],
     steps: [
-      { title: "Open the PM-KISAN portal", detail: "Go to pmkisan.gov.in → 'Farmers Corner' → 'New Farmer Registration'." },
-      { title: "Choose Rural/Urban and enter details", detail: "Enter your Aadhaar number, mobile number and state, then verify with OTP." },
-      { title: "Fill in the form", detail: "Provide your personal, bank and land details such as survey/Khasra number." },
-      { title: "Submit and save", detail: "Take a printout of the application. The state government verifies the land records." },
-      { title: "Complete e-KYC", detail: "Complete OTP-based e-KYC on the portal, or biometric e-KYC at a CSC, to continue receiving instalments." },
-      { title: "Check status", detail: "Use 'Know Your Status' with your registration number and captcha to track payments." },
+      {
+        title: "Visit the official PM-KISAN portal",
+        detail:
+          "Go to pmkisan.gov.in and check 'Beneficiary Status' or 'Know Your Status' using your registration number and captcha.",
+      },
+      {
+        title: "Complete e-KYC",
+        detail:
+          "Click 'e-KYC' on the portal and complete verification via Aadhaar OTP (or visit a CSC for biometric e-KYC).",
+      },
+      {
+        title: "Verify Aadhaar seeding and land records",
+        detail:
+          "Ensure your bank account is Aadhaar-seeded for DBT and your land details are updated in state/portal records.",
+      },
+      {
+        title: "Register or update through official channels",
+        detail:
+          "Use 'New Farmer Registration' on pmkisan.gov.in or approach your local agriculture office / CSC with land and identity documents.",
+      },
     ],
     tips: [
-      "Make sure your bank account is linked with Aadhaar (NPCI seeding) to receive money.",
-      "Contact your local agriculture officer or Patwari if land records show errors.",
+      "If instalments are on hold, check 'Beneficiary Status' for flags on e-KYC, land seeding, or Aadhaar-bank seeding.",
+      "Only use pmkisan.gov.in and official state/CSC channels.",
     ],
-    faqs: [{ q: "When are instalments paid?", a: "₹2,000 is paid every four months (April–July, August–November, December–March)." }],
-  },
-  {
-    slug: "ujjwala-yojana",
-    name: "PM Ujjwala Yojana – Free LPG Connection",
-    category: "welfare",
-    icon: "🔥",
-    department: "Ministry of Petroleum & Natural Gas",
-    summary: "Apply for a subsidised LPG connection for women from eligible low-income households.",
-    mode: "Online + Offline",
-    fee: "No security deposit for the connection (subject to scheme terms)",
-    time: "Around 1–3 weeks",
-    officialUrl: "https://www.pmuy.gov.in",
-    helpline: "1800-266-6696",
-    eligibility: [
-      "An adult woman from an eligible household as defined by the scheme (BPL, SC/ST, PMAY, Antyodaya and similar categories)",
-      "No existing LPG connection in the household",
+    faqs: [
+      {
+        q: "How much financial benefit is given under PM-KISAN?",
+        a: "Eligible farmer families receive ₹6,000 per year in three equal instalments of ₹2,000 each via Direct Benefit Transfer (DBT).",
+      },
     ],
-    documents: [
-      "Aadhaar of the applicant",
-      "BPL / ration card or category proof",
-      "Bank account details",
-      "Passport-size photograph and address proof",
-      "KYC form with a self-declaration",
-    ],
-    steps: [
-      { title: "Go to the PMUY website", detail: "Visit pmuy.gov.in and choose 'Apply for New Ujjwala 2.0 Connection'." },
-      { title: "Choose a distributor", detail: "Select Indane, Bharat Gas or HP Gas and your preferred distributor." },
-      { title: "Fill the KYC form", detail: "Enter personal, address, bank and family details. Upload documents." },
-      { title: "Submit and verification", detail: "Submit and a distributor will verify your details." },
-      { title: "Receive your connection", detail: "The distributor delivers your stove and cylinder, and subsidies are credited via DBT." },
-    ],
-    tips: [
-      "You can also apply directly at your local LPG distributor's office.",
-      "Complete biometric authentication when asked, to keep your subsidy active.",
-    ],
-    faqs: [{ q: "Is the stove free?", a: "The first refill and stove are often provided on EMI or free depending on the scheme version. Confirm with your distributor." }],
   },
 ];
