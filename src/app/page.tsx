@@ -42,13 +42,10 @@ export default async function ServicePage({
 }: Props) {
   const { slug } = await params;
   const service = getService(slug);
-
   if (!service) {
     notFound();
   }
-
   const category = categoryById(service.category);
-
   if (!category) {
     notFound();
   }
