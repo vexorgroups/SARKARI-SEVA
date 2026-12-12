@@ -1,5 +1,7 @@
 import { identityServices } from "./services-identity";
-import { certsAndTransportServices as certTransportServices } from "./services-certs-transport";import { financeAndWelfareServices as financeWelfareServices } from "./services-finance-welfare";import { miscServices } from "./services-misc";
+import { certsAndTransportServices as certTransportServices } from "./services-certs-transport";
+import { financeAndWelfareServices as financeWelfareServices } from "./services-finance-welfare";
+import { miscServices } from "./services-misc";
 import type { Service, ServiceSummary } from "./types";
 
 export const services: Service[] = [
