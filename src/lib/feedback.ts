@@ -1,4 +1,4 @@
-import { db } from "@/db";
+import { getDb } from "@/db";
 import { serviceFeedback, serviceViews } from "@/db/schema";
 import { and, desc, eq, isNotNull, sql } from "drizzle-orm";
 
@@ -8,6 +8,7 @@ let ready: Promise<void> | null = null;
 export function ensureTables(): Promise<void> {
   if (!ready) {
     ready = (async () => {
+      const db = getDb();
       await db.execute(sql`
         create table if not exists service_feedback (
           id serial primary key,
@@ -31,6 +32,7 @@ export function ensureTables(): Promise<void> {
 
 export async function recordView(slug: string) {
   await ensureTables();
+  const db = getDb();
   await db
     .insert(serviceViews)
     .values({ slug, views: 1 })
@@ -39,6 +41,7 @@ export async function recordView(slug: string) {
 
 export async function getFeedbackStats(slug: string) {
   await ensureTables();
+  const db = getDb();
   const [row] = await db
     .select({
       yes: sql<number>`count(*) filter (where ${serviceFeedback.helpful})::int`,
@@ -65,5 +68,6 @@ export async function getFeedbackStats(slug: string) {
 
 export async function addFeedback(slug: string, helpful: boolean, comment?: string) {
   await ensureTables();
+  const db = getDb();
   await db.insert(serviceFeedback).values({ slug, helpful, comment: comment?.trim() || null });
 }
