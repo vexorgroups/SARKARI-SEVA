@@ -15,8 +15,15 @@ export type Category = {
   description: string;
 };
 
-export type Step = { title: string; detail: string };
-export type Faq = { q: string; a: string };
+export type Step = {
+  title: string;
+  detail: string;
+};
+
+export type Faq = {
+  q: string;
+  a: string;
+};
 
 export type Service = {
   slug: string;
@@ -31,6 +38,7 @@ export type Service = {
   time: string;
   officialUrl: string;
   helpline?: string;
+  lastUpdated?: string;
   eligibility: string[];
   documents: string[];
   steps: Step[];
@@ -40,5 +48,15 @@ export type Service = {
 
 export type ServiceSummary = Pick<
   Service,
-  "slug" | "name" | "category" | "icon" | "department" | "summary" | "mode" | "fee" | "time" | "popular"
+  | "slug"
+  | "name"
+  | "category"
+  | "icon"
+  | "department"
+  | "summary"
+  | "mode"
+  | "fee"
+  | "time"
+  | "popular"
+  | "lastUpdated"
 >;
