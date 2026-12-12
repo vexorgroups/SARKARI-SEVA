@@ -1,186 +1,202 @@
 import type { Service } from "./types";
 
-export const certTransportServices: Service[] = [
-  {
-    slug: "birth-certificate",
-    name: "Birth Certificate – Registration & Copy",
-    category: "certificates",
-    icon: "👶",
-    department: "Registrar of Births & Deaths (Municipality / Gram Panchayat)",
-    summary: "Register a birth and obtain an official birth certificate.",
-    popular: true,
-    mode: "Online + Offline",
-    fee: "Free if registered within 21 days; late fee applies afterwards (varies by state)",
-    time: "Usually 7–21 days",
-    officialUrl: "https://crsorgi.gov.in",
-    eligibility: [
-      "Birth must be registered where it occurred",
-      "Parents or the hospital/institution in charge can report the birth",
-    ],
-    documents: [
-      "Hospital discharge / birth report",
-      "Parents' Aadhaar or ID proof",
-      "Marriage certificate of parents (some states)",
-      "For late registration: affidavit and a court/magistrate order if the delay exceeds one year",
-    ],
-    steps: [
-      { title: "Report within 21 days", detail: "Hospitals often send birth details directly to the Registrar. Otherwise visit the local municipal office or Gram Panchayat." },
-      { title: "Use the online portal", detail: "Go to crsorgi.gov.in (Civil Registration System) or your state's portal and register as a user." },
-      { title: "Fill Form 1 (Birth Report)", detail: "Enter child's details, parents' details, place and date of birth." },
-      { title: "Upload documents and submit", detail: "Upload the hospital record and ID proof. Note the application number." },
-      { title: "Verification", detail: "The Registrar verifies your application and approves the entry." },
-      { title: "Download or collect the certificate", detail: "Download the digitally signed PDF or collect it at the office. Extra certified copies can be requested for a small fee." },
-    ],
-    tips: [
-      "Add the child's name early. Entries made without a name can be updated later.",
-      "A birth certificate is the main proof of date of birth for Aadhaar and school admission.",
-    ],
-    faqs: [
-      { q: "My child is over a year old, with no registration. What now?", a: "You need delayed registration with an affidavit and an order from a first-class magistrate/competent authority, depending on the state." },
-    ],
-  },
-  {
-    slug: "death-certificate",
-    name: "Death Certificate – Registration",
-    category: "certificates",
-    icon: "🕊️",
-    department: "Registrar of Births & Deaths",
-    summary: "Register a death and get the death certificate needed for claims and property transfer.",
-    mode: "Online + Offline",
-    fee: "Free within 21 days; late fee applies afterwards",
-    time: "7–21 days",
-    officialUrl: "https://crsorgi.gov.in",
-    eligibility: ["Any family member, neighbour or the person in charge of the hospital/crematorium can report the death"],
-    documents: [
-      "Medical Certificate of Cause of Death (Form 4/4A) or hospital record",
-      "Deceased's Aadhaar or ID proof",
-      "Informant's ID proof",
-      "Cremation/burial ground receipt (where required)",
-    ],
-    steps: [
-      { title: "Collect the medical certificate", detail: "Get the Medical Certificate of Cause of Death from the treating hospital or doctor." },
-      { title: "Visit the Registrar or portal", detail: "Open crsorgi.gov.in or your state's CRS portal, or go to the municipal office." },
-      { title: "Fill the death report form (Form 2)", detail: "Enter details of the deceased, date and place of death, and informant details." },
-      { title: "Upload documents and submit", detail: "Attach the documents and submit. Keep the application number." },
-      { title: "Download the certificate", detail: "After approval, download the certificate from the portal or collect it from the office." },
-    ],
-    tips: [
-      "Get several certified copies. Banks, insurers and the EPFO each need one.",
-      "Surrender or update the deceased's Aadhaar, PAN and passport after registering.",
-    ],
-    faqs: [{ q: "Is it compulsory to register a death?", a: "Yes. The Registration of Births and Deaths Act requires registration, normally within 21 days." }],
-  },
-  {
-    slug: "caste-income-domicile-certificate",
-    name: "Caste, Income & Domicile Certificates",
-    category: "certificates",
-    icon: "📑",
-    department: "State Revenue Department (e-District portals)",
-    summary: "Apply online for caste (SC/ST/OBC), income, domicile or residence certificates.",
-    popular: true,
-    mode: "Online + Offline",
-    fee: "Free to around ₹50 depending on the state",
-    time: "7–30 days, varies by state",
-    officialUrl: "https://edistrict.gov.in",
-    eligibility: [
-      "Permanent resident of the state",
-      "For caste certificates, the caste must be in the state's notified list",
-    ],
-    documents: [
-      "Aadhaar card",
-      "Ration card / Voter ID / address proof",
-      "Self-declaration or affidavit",
-      "For caste: a family member's caste certificate or school record showing caste",
-      "For income: salary slips / Form 16 / land records or self-declaration",
-    ],
-    steps: [
-      { title: "Visit your state's e-District portal", detail: "Open edistrict.gov.in and choose your state, or search '<your state> e-District'. Some states use 'Seva Sindhu', 'Meeseva', 'Jan Seva' and similar portals." },
-      { title: "Register / log in", detail: "Create an account using your mobile number and Aadhaar." },
-      { title: "Pick the certificate", detail: "Under 'Revenue Department' choose Caste / Income / Domicile certificate." },
-      { title: "Fill in the form and upload documents", detail: "Provide accurate details and upload scanned proofs." },
-      { title: "Pay the fee, if any, and submit", detail: "Note the application number to track the status." },
-      { title: "Verification and download", detail: "A revenue official verifies the details. Download the digitally signed certificate once approved." },
-    ],
-    tips: [
-      "Income certificates usually expire after 1 year. Check the validity period for your use.",
-      "You can also visit a Common Service Centre (CSC) for help applying.",
-    ],
-    faqs: [{ q: "Where can I get help applying offline?", a: "Visit your nearest Common Service Centre (CSC), Tehsil office, or Seva Kendra." }],
-  },
-  {
-    slug: "marriage-certificate",
-    name: "Marriage Registration Certificate",
-    category: "certificates",
-    icon: "💍",
-    department: "Sub-Registrar / Marriage Registrar (State Government)",
-    summary: "Register your marriage under the Hindu Marriage Act or Special Marriage Act.",
-    mode: "Online + Offline",
-    fee: "Roughly ₹100–₹500, varies by state",
-    time: "Same day to about 30 days",
-    officialUrl: "https://services.india.gov.in",
-    eligibility: [
-      "Groom at least 21 and bride at least 18 years of age",
-      "Neither party should have a living spouse; both must be mentally capable of consent",
-    ],
-    documents: [
-      "Age proof for both (birth certificate / 10th marksheet / Aadhaar)",
-      "Address proof for both",
-      "Passport-size photographs and a joint wedding photograph",
-      "Wedding invitation card or priest's certificate (some states)",
-      "Two or three witnesses with ID proof",
-    ],
-    steps: [
-      { title: "Choose the Act", detail: "Hindu Marriage Act for Hindus, Buddhists, Jains and Sikhs. Special Marriage Act for inter-faith or civil marriages (30 days' notice period)." },
-      { title: "Fill the application", detail: "Apply online on your state's registration/e-District portal or collect the form at the Sub-Registrar office." },
-      { title: "Book an appointment", detail: "Choose a slot at the Sub-Registrar office. Both spouses and witnesses must attend." },
-      { title: "Document verification", detail: "Present original documents and sign before the Registrar." },
-      { title: "Receive the certificate", detail: "After verification, the marriage certificate is issued or can be downloaded." },
-    ],
-    tips: [
-      "A marriage certificate is needed for passports (name change), visas and spouse benefits.",
-      "Search '<your state> marriage registration' to find the correct local portal.",
-    ],
-    faqs: [{ q: "Is marriage registration mandatory?", a: "The Supreme Court has directed that marriages of all citizens be registered, and most states have made it compulsory." }],
-  },
+export const certsAndTransportServices: Service[] = [
   {
     slug: "driving-licence",
-    name: "Driving Licence – Learner's & Permanent",
+    name: "Driving Licence (LL & DL) – Apply & Renew",
     category: "transport",
-    icon: "🚘",
-    department: "Ministry of Road Transport & Highways – Parivahan Sewa",
-    summary: "Get a learner's licence, take the driving test and receive your permanent driving licence.",
+    icon: "🚗",
+    department: "Ministry of Road Transport & Highways (Parivahan Sewa)",
+    summary:
+      "Apply for a Learner Licence (LL), permanent Driving Licence (DL), or DL renewal/address change via Parivahan.",
     popular: true,
-    mode: "Online + Offline",
-    fee: "Varies by state. Learner's roughly ₹150–₹200; permanent licence roughly ₹200–₹1,000 in total",
-    time: "Learner's: same day to a few days. Permanent: after at least 30 days of learner's period",
-    officialUrl: "https://parivahan.gov.in/parivahan",
-    helpline: "Contact your state RTO",
+    mode: "Online + Offline (RTO test)",
+    fee: "Statutory RTO fees vary by licence class and service (LL, DL test, renewal, or smart card/print); check fee payment screen on Parivahan",
+    time: "LL slot/test quickly after application; DL issuance typically takes 1–4 weeks after passing the driving test",
+    officialUrl: "https://sarathi.parivahan.gov.in",
+    helpline: "0120-2459169 / Parivahan helpdesk (via parivahan.gov.in)",
     eligibility: [
-      "18+ years for light motor vehicles; 16+ for gearless two-wheelers up to 50cc (with parental consent)",
-      "You must be physically fit and have a valid learner's licence for at least 30 days before the permanent test",
+      "16+ years (with parent/guardian consent) for gearless two-wheelers up to 50cc / specified EVs where permitted",
+      "18+ years for standard geared two-wheelers and light motor vehicles (LMV)",
+      "Must hold a valid Learner Licence (typically for at least 30 days) before taking the permanent DL driving test",
     ],
     documents: [
-      "Aadhaar (for online Aadhaar-based authentication, where available)",
-      "Age proof and address proof",
-      "Passport-size photographs",
-      "Medical certificate (Form 1A) for certain categories or ages above 40",
+      "Age proof (Birth certificate, 10th marksheet, Passport, or accepted age proof)",
+      "Address proof (Aadhaar, Passport, utility bill, voter/ration/bank proof as accepted by RTO)",
+      "Passport-size photograph and signature upload",
+      "Form 1 (self-declaration of physical fitness) or Form 1A (medical certificate signed by registered medical practitioner where applicable by age/category)",
     ],
     steps: [
-      { title: "Go to the Sarathi portal", detail: "Visit parivahan.gov.in → 'Driving Licence Related Services' and select your state." },
-      { title: "Apply for a learner's licence", detail: "Select 'New Learner Licence', fill in Form 2, upload documents and pay the fee." },
-      { title: "Take the learner's test", detail: "Many states allow an online test from home with Aadhaar authentication. Otherwise book a slot at your RTO." },
-      { title: "Receive your learner's licence", detail: "Download the learner's licence once you pass." },
-      { title: "Book the driving test", detail: "After 30 days (and within 180 days), apply for 'New Driving Licence' and book a test slot at your RTO." },
-      { title: "Appear for the driving test", detail: "Take the test in the vehicle category you applied for. Carry your original documents." },
-      { title: "Get your DL", detail: "A smart-card driving licence is posted to your address. A digital copy can be downloaded and stored in DigiLocker." },
+      {
+        title: "Open Parivahan Sarathi for your state",
+        detail:
+          "Visit sarathi.parivahan.gov.in and select your State from the dropdown.",
+      },
+      {
+        title: "Choose Learner Licence, DL, or Renewal",
+        detail:
+          "Click 'Apply for Learner Licence' (for a new LL) or 'Services on Driving Licence' (for DL renewal, duplicate DL, address change, or endorsement), read instructions, and continue.",
+      },
+      {
+        title: "Fill the application and upload documents",
+        detail:
+          "Enter personal, address, and vehicle class details, note your Application Number, and upload required documents, photo, and signature.",
+      },
+      {
+        title: "Pay fees and book a slot",
+        detail:
+          "Pay the applicable RTO fee online and book your slot for the Learner Licence test (online/RTO) or permanent DL driving skill test.",
+      },
+      {
+        title: "Complete the test and get your licence",
+        detail:
+          "Appear at the RTO/testing track on your slot date with original documents. Once approved, download your LL/DL and link it in DigiLocker or the mParivahan app.",
+      },
     ],
     tips: [
-      "Practise the traffic signs and rules from the official learner's manual.",
-      "Renew your licence before it expires to avoid penalties. Renewals are available on the same portal.",
+      "Digital copies of your DL and RC in DigiLocker or the official mParivahan app are accepted during traffic checks under MoRTH rules.",
+      "Double-check your name, DOB, and vehicle class before paying RTO fees—corrections later can require extra steps.",
     ],
     faqs: [
-      { q: "Can I use a digital driving licence?", a: "Yes, a DL in DigiLocker or mParivahan is valid when shown to traffic officers." },
-      { q: "Can I drive with a learner's licence?", a: "Yes, but only with an experienced licence holder beside you and with 'L' plates displayed." },
+      {
+        q: "Can I take the Learner Licence test from home?",
+        a: "Availability of online/proctored LL tests depends on your state RTO's Sarathi configuration; otherwise you take the test at the designated RTO/centre.",
+      },
+      {
+        q: "Do I need to carry a physical DL if I have DigiLocker or mParivahan?",
+        a: "Digital documents verified via DigiLocker or mParivahan are recognized across India, though carrying a backup or keeping your mobile charged is practical.",
+      },
     ],
   },
-];
+  {
+    slug: "rc-transfer-vehicle",
+    name: "Vehicle RC – Ownership Transfer, Hypothecation & Details",
+    category: "transport",
+    icon: "🚘",
+    department: "Ministry of Road Transport & Highways (Vahan / Parivahan)",
+    summary:
+      "Transfer vehicle Registration Certificate (RC) ownership, remove loan hypothecation, or check/update vehicle details.",
+    popular: false,
+    mode: "Online + Offline (RTO verification where required)",
+    fee: "Statutory transfer/hypothecation/smart card fees vary by vehicle category and state rules",
+    time: "Typically 15–30 days after document verification and approval by the registering authority",
+    officialUrl: "https://vahan.parivahan.gov.in",
+    helpline: "Parivahan helpdesk (via parivahan.gov.in)",
+    eligibility: [
+      "Registered vehicle owner (seller) and buyer for ownership transfer",
+      "Vehicle must have valid registration, insurance, and applicable PUC/tax compliance",
+    ],
+    documents: [
+      "Original Registration Certificate (RC) or digital RC reference",
+      "Valid motor insurance policy and Pollution Under Control (PUC) certificate",
+      "Form 29 and Form 30 (for ownership transfer), or Form 35 + bank NOC (for hypothecation termination)",
+      "Identity and address proofs of buyer/seller and NOC from the previous RTO if moving states",
+    ],
+    steps: [
+      {
+        title: "Open Parivahan Vahan services",
+        detail:
+          "Visit parivahan.gov.in / vahan.parivahan.gov.in and select your vehicle's state and registration details.",
+      },
+      {
+        title: "Select the required RC service",
+        detail:
+          "Choose 'Transfer of Ownership', 'Hypothecation Termination', or other applicable Vahan services and enter your Registration Number and Chassis/Engine details.",
+      },
+      {
+        title: "Complete form, fee payment, and document upload",
+        detail:
+          "Fill required details, upload supporting forms/certificates/NOC, and pay the applicable fee online.",
+      },
+      {
+        title: "Complete RTO verification and receive updated RC",
+        detail:
+          "Submit physical originals at the RTO if required by your state/case type. Once approved, track status on Vahan and access your updated RC in mParivahan / DigiLocker.",
+      },
+    ],
+    tips: [
+      "Apply for ownership transfer promptly after buying or selling a used vehicle to avoid legal and challan liability issues.",
+      "Keep your vehicle's insurance and PUC active throughout the transfer process.",
+    ],
+    faqs: [
+      {
+        q: "How do I remove a car/bike loan bank entry from my RC?",
+        a: "Get the loan closure NOC and signed Form 35 from your lender, then apply for hypothecation termination via Vahan/RTO.",
+      },
+    ],
+  },
+  {
+    slug: "birth-death-certificate",
+    name: "Birth & Death Certificate – Apply & Download",
+    category: "certificates",
+    icon: "📜",
+    department: "Registrar General of India (CRS) & State / Municipal Authorities",
+    summary:
+      "Register a birth or death, get a certified extract, or download certificates through your state or Civil Registration System portal.",
+    popular: true,
+    mode: "Online + Municipal / Hospital / Registrar Office",
+    fee: "Free within the statutory registration window (typically 21 days); nominal delayed/copy fees may apply as per state rules",
+    time: "Often a few days to 2–3 weeks depending on municipal/hospital reporting and verification",
+    officialUrl: "https://dc.crsorgi.gov.in",
+    helpline: "Local Municipal Corporation / Panchayat / State Civil Registration helpline",
+    eligibility: [
+      "Parents/family members or authorized applicants for a birth or death occurring within the jurisdiction",
+      "Hospitals/institutions also report births and deaths occurring on premises to local registrars",
+    ],
+    documents: [
+      "Hospital discharge/birth/death report or institutional intimation slip (where applicable)",
+      "Parents' / applicant's identity and address proof (such as Aadhaar)",
+      "Supporting affidavits/orders if registration is delayed beyond statutory timelines",
+    ],
+    steps: [
+      {
+        title: "Check your state or CRS portal",
+        detail:
+          "Visit dc.crsorgi.gov.in or your state's municipal / e-District / Panchayat portal for birth and death registration and certificate download.",
+      },
+      {
+        title: "Submit registration or certificate request",
+        detail:
+          "Fill in the event details (date, place, hospital/home, child/deceased details, and parent/informant details) and upload supporting records.",
+      },
+      {
+        title: "Get verification by the local registrar",
+        detail:
+          "The local Sub-Registrar / Municipal authority verifies hospital or field records and approves the entry.",
+      },
+      {
+        title: "Download or collect the certificate",
+        detail:
+          "Once approved, download the digitally signed certificate from the portal or collect a certified copy from the local municipal/registrar office.",
+      },
+    ],
+    tips: [
+      "Register births and deaths promptly within 21 days to avoid late-registration formalities and extra fees.",
+      "Verify spelling of names and dates carefully as soon as the certificate is issued.",
+    ],
+    faqs: [
+      {
+        q: "Where can I download a birth or death certificate online?",
+        a: "Depending on your state or urban local body, check dc.crsorgi.gov.in or your state's municipal/e-District portal using your registration or application details.",
+      },
+    ],
+  },
+  {
+    slug: "income-caste-domicile-certificate",
+    name: "Income, Caste & Domicile Certificates",
+    category: "certificates",
+    icon: "🏛️",
+    department: "State Revenue / e-District Departments",
+    summary:
+      "Apply online for Income, Caste, or Residence/Domicile certificates via your state e-District or citizen service portal.",
+    popular: false,
+    mode: "Online + CSC / Tehsil / MeeSeva / e-District verification",
+    fee: "Free or nominal portal/service fee depending on state and CSC/citizen channel",
+    time: "Typically 7–21 working days depending on state SLA and field/revenue verification",
+    officialUrl: "https://services.india.gov.in",
+    helpline: "State e-District / Citizen Helpline or local CSC / Revenue office",
+    eligibility: [
+      "Permanent or ordinarily resident citizen of the respective state applying for income, caste/category, or domicile proof",
+      "Must meet state-specific documentary and category requirements",
+    ],
+    documents:
