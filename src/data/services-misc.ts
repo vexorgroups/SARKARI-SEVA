@@ -10,7 +10,7 @@ export const miscServices: Service[] = [
     summary:
       "Fetch, store, and share legally recognized digital documents—such as Aadhaar, PAN, marksheets, and transport/utility records.",
     popular: true,
-    mode: "Online / Mobile App",
+    mode: "Online",
     fee: "Free",
     time: "Instant to fetch once issued by the connected department or board",
     officialUrl: "https://www.digilocker.gov.in",
@@ -69,7 +69,7 @@ export const miscServices: Service[] = [
     summary:
       "Access central, state, and local government services, schemes, and utility/pension tools from one web portal or mobile app.",
     popular: false,
-    mode: "Online / Mobile App (Android & iOS)",
+    mode: "Online",
     fee: "Free to use UMANG (individual department services may have their own applicable charges)",
     time: "Instant access to listed services; processing times depend on the specific department",
     officialUrl: "https://web.umang.gov.in",
