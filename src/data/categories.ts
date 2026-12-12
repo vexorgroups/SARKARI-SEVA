@@ -58,3 +58,7 @@ export const categories: Category[] = [
       "Public grievances, official portals, and citizen help resources.",
   },
 ];
+
+export function categoryById(id: Category["id"]): Category | undefined {
+  return categories.find((category) => category.id === id);
+}
